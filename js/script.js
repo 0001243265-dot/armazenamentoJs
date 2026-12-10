@@ -67,12 +67,23 @@ const ApelidoUsuario = document.querySelector("#Apelido-Usuario");
 btnLimparApelido.addEventListener("click",function() {
   localStorage.removeItem("#apelidoUsuario");
   apelidoSalvo.textContent = "Visitante";
-  
-
-
 }
 )
 
+const btnTema = document.querySelector("#btn-Tema");
+const temaSalvo = localStorage.getItem("temaPreferido");
+if(temaSalvo==="claro") {
+  document.body.classList.add("tema-claro")
+}
+btnTema.addEventListener("click", function() {
+
+    document.body.classList.toggle("tema-claro");
+
+    if (document.body.classList.contains("tema-claro")) {
+        localStorage.setItem("temaPreferido", "claro");
+    } else {
+        localStorage.setItem("temaPreferido", "escuro");
+    }
 
 
 
@@ -94,6 +105,51 @@ btnLimparApelido.addEventListener("click",function() {
    ========================================================================== */
 
 // Escreva o código do Bloco 3 abaixo:
+const formAnotacao = document.querySelector("#form-anotacao");
+const inputAnotacao = document.querySelector("#input-anotacao");
+const listaAnotacoes = document.querySelector("#lista-anotacoes");
+const totalAnotacoes = document.querySelector("total-anotacoes");
+ 
+const notas  = JSON.parse(localStorage.getItem("minhasNotas")) || [];
+function renderizarNotas() {
+
+    listaAnotacoes.innerHTML = "";
+
+    notas.forEach(function(nota) {
+
+        const li = document.createElement("li");
+
+        li.textContent = nota;
+
+        listaAnotacoes.appendChild(li);
+
+    });
+
+    totalAnotacoes.textContent = notas.length;
+}
+
+
+renderizarNotas();
+
+formAnotacao.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const textoNota = inputAnotacao.value.trim();
+
+    if (textoNota !== "") {
+
+        notas.push(textoNota);
+
+        localStorage.setItem("minhasNotas", JSON.stringify(notas));
+
+        formAnotacao.reset();
+
+        renderizarNotas();
+
+    }
+
+});
 
 
 
@@ -109,5 +165,9 @@ btnLimparApelido.addEventListener("click",function() {
    ========================================================================== */
 
 // Escreva o código do Bloco 4 abaixo:
-
-
+const btnLimparNotas = document.querySelector("#btn-limpar-notas");
+btnLimparNotas.addEventListener("click",function(){
+  notas[];
+  localStorage.removeItem("minhasNotas");
+  renderizarNotas();
+});
